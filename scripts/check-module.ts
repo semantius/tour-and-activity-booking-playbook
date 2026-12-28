@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Tour and Activity Booking";
 const MODULE_SLUG = "tour-and-activity-booking";
-const KEY_ENTITIES: string[] = ["Booking","Booking Line","Customer","Departure","Participant Type","Tour or Activity","Location","Payment","Refund","Activity Price","Departure Schedule","Tax or Fee","Booking Tax or Fee","Promo Code","Reseller","Add-on","Booking Add-on","Booking Answer","Booking Question","Blackout Date","Channel Listing","Gift Voucher","Voucher Redemption","Activity Option","Participant","Season","Guide","Guide Assignment","Cancellation Policy","Cancellation Policy Rule","Resource","Resource Assignment","Meeting Point","Signed Waiver","Waiver Template","Ticket","Activity Package","Package Item"];
+const KEY_ENTITIES: string[] = ["Bookings","Customers","Activities","Booking Tickets","Departures","Ticket Types","Meeting Points","Payments","Refunds","Guide Assignments","Guides","Departure Schedules","Taxes and Fees","Booking Taxes and Fees","Activity Prices","Resellers","Promo Codes","Participants","Add-Ons","Booking Add-Ons","Resource Assignments","Resources","Signed Waivers","Waiver Templates","Cancellation Policies","Cancellation Policy Rules","Seasonal Prices","Gift Cards","Guide Availability","Booking Answers","Booking Questions","Inquiries","Blackout Dates","Incidents","Guide Certifications","Reseller Invoices","Reseller Invoice Lines"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

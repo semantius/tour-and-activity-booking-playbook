@@ -3,12 +3,13 @@ name: tour-and-activity-booking-playbook
 description: >-
   Build a free Tour and Activity Booking module on Semantius. Use for requests
   to build a Tour and Activity Booking, tour booking, activity booking or tour
-  operator system, in any wording. Typical entities: Booking, Booking Line,
-  Customer, Departure, Participant Type, Tour or Activity, Location, Payment,
-  Refund, Activity Price, Departure Schedule, Tax or Fee, Booking Tax or Fee,
-  Promo Code, Reseller, Add-on, Booking Add-on, Booking Answer, Booking
-  Question, Blackout Date, Channel Listing, Gift Voucher, Voucher Redemption,
-  Activity Option, Participant. Agent-first system of record: entities,
+  operator system, in any wording. Typical entities: Bookings, Customers,
+  Activities, Booking Tickets, Departures, Ticket Types, Meeting Points,
+  Payments, Refunds, Guide Assignments, Guides, Departure Schedules, Taxes and
+  Fees, Booking Taxes and Fees, Activity Prices, Resellers, Promo Codes,
+  Participants, Add-Ons, Booking Add-Ons, Resource Assignments, Resources,
+  Signed Waivers, Waiver Templates, Cancellation Policies, Cancellation Policy
+  Rules, Seasonal Prices. Agent-first system of record: entities,
   relationships, roles, permissions, rules and business logic, from a data
   model driven by metadata.
 ---
@@ -30,51 +31,51 @@ against the user's instance.
 
 **Core:**
 
-- Bookings. Entities: Booking, Booking Line, Customer, Departure,
-  Participant Type. Enums: Booking Source, Cancellation Reason.
-- Tour and activity catalog. Entities: Tour or Activity, Departure,
-  Location. Enums: Activity Category.
-- Departure calendar. Entities: Departure, Tour or Activity.
-- Payments and refunds. Entities: Payment, Refund, Booking. Enums:
-  Cancellation Reason, Payment Method.
-- Prices by participant type. Entities: Activity Price, Participant Type,
-  Booking Line, Tour or Activity.
-- Recurring schedules. Entities: Departure Schedule, Departure, Tour or
-  Activity.
-- Taxes and fees. Entities: Tax or Fee, Booking, Booking Tax or Fee, Tour or
-  Activity.
-- Promo codes. Entities: Promo Code, Booking, Tour or Activity.
+- Bookings. Entities: Bookings, Customers, Activities, Booking Tickets,
+  Departures, Ticket Types. Enums: Booking Source, Cancellation Reason.
+- Tours and activities. Entities: Activities, Meeting Points. Enums:
+  Activity Category, Difficulty Level.
+- Payments and refunds. Entities: Payments, Refunds, Bookings. Enums:
+  Payment Method.
+- Departures. Entities: Departures, Activities. Enums: Departure
+  Cancellation Reason.
+- Guide assignment. Entities: Guide Assignments, Guides, Departures. Enums:
+  Guide Role, Language.
+- Recurring schedules. Entities: Departure Schedules, Activities,
+  Departures.
+- Taxes and fees. Entities: Taxes and Fees, Activities, Booking Taxes and
+  Fees, Bookings.
+- Ticket types and prices. Entities: Activity Prices, Ticket Types,
+  Activities, Booking Tickets.
 
 **Common:**
 
-- Reseller bookings. Entities: Reseller, Booking. Enums: Reseller Type.
-- Add-ons. Entities: Add-on, Booking Add-on, Booking, Tour or Activity.
-- Booking questions. Entities: Booking Answer, Booking Question, Booking,
-  Tour or Activity.
-- Blackout dates. Entities: Blackout Date, Departure, Tour or Activity.
-- Online marketplace listings. Entities: Channel Listing, Reseller, Tour or
-  Activity.
-- Gift vouchers. Entities: Gift Voucher, Voucher Redemption, Booking,
-  Customer, Payment.
-- Activity options. Entities: Activity Option, Tour or Activity.
-- Participant details. Entities: Participant, Booking.
+- Resellers. Entities: Resellers, Bookings. Enums: Reseller Type.
+- Promo codes. Entities: Promo Codes, Bookings.
+- Participant details. Entities: Participants, Bookings.
+- Add-ons. Entities: Add-Ons, Booking Add-Ons, Activities, Bookings.
+- Vehicle and equipment scheduling. Entities: Resource Assignments,
+  Resources, Departures. Enums: Resource Type.
+- Waivers. Entities: Signed Waivers, Waiver Templates, Activities, Bookings,
+  Participants.
+- Cancellation policies. Entities: Cancellation Policies, Activities,
+  Bookings, Cancellation Policy Rules.
+- Seasonal prices. Entities: Activity Prices, Seasonal Prices, Ticket Types.
 
 **Also available:**
 
-- Seasonal prices. Entities: Season, Activity Price, Participant Type, Tour
-  or Activity.
-- Guide scheduling. Entities: Guide, Guide Assignment, Departure. Enums:
-  Guide Role.
-- Cancellation policies. Entities: Cancellation Policy, Cancellation Policy
-  Rule, Booking, Tour or Activity.
-- Vehicles and equipment. Entities: Resource, Resource Assignment,
-  Departure. Enums: Resource Type.
-- Meeting points. Entities: Departure, Meeting Point, Tour or Activity.
-- Waivers. Entities: Signed Waiver, Waiver Template, Participant, Tour or
-  Activity.
-- Individual tickets. Entities: Ticket, Booking, Departure, Participant.
-- Activity packages. Entities: Activity Package, Package Item, Booking, Tour
-  or Activity.
+- Gift cards. Entities: Gift Cards, Payments, Bookings, Customers.
+- Guide availability. Entities: Guide Availability, Guides.
+- Booking questions. Entities: Booking Answers, Booking Questions,
+  Activities, Bookings, Participants.
+- Group inquiries. Entities: Inquiries, Customers.
+- Blackout dates. Entities: Blackout Dates.
+- Incidents. Entities: Incidents, Departures, Participants. Enums: Incident
+  Type.
+- Guide certifications. Entities: Guide Certifications, Guides. Enums:
+  Certification Type.
+- Reseller invoices. Entities: Reseller Invoices, Bookings, Reseller Invoice
+  Lines, Resellers.
 
 **On request:**
 
@@ -83,51 +84,55 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Customer invoices. Entities: Booking, Customer, Customer Invoice,
-  Payment.
-- Reseller commission rates. Entities: Commission Rate, Reseller, Tour or
-  Activity.
-- Group and private tour quotes. Entities: Booking, Customer, Group
-  Inquiry, Quote, Quote Line, Tour or Activity.
-- Guide availability. Entities: Departure, Guide, Guide Assignment, Guide
-  Availability.
-- Hotel pickup. Entities: Booking, Pickup Location, Pickup Time, Tour or
-  Activity.
-- Reseller settlement. Entities: Booking, Reseller, Reseller Statement.
-- Store credit. Entities: Booking, Customer, Store Credit, Store Credit
-  Use.
-- Standard equipment per activity. Entities: Departure, Resource, Resource
-  Assignment, Resource Requirement, Tour or Activity.
-- Deposits and installments. Entities: Booking, Payment, Scheduled
-  Payment.
-- Equipment rentals. Entities: Customer, Equipment Rental, Resource.
-- Rental prices by duration. Entities: Customer, Equipment Rental, Rental
-  Duration, Resource.
-- Waitlist. Entities: Customer, Departure, Waitlist Entry.
-- Equipment downtime. Entities: Departure, Equipment Closure, Resource,
-  Resource Assignment.
-- Guest reviews. Entities: Booking, Guest Review, Tour or Activity.
-- Guide certifications. Entities: Certification Type, Guide, Guide
-  Certification.
-- Guide tips. Entities: Booking, Guide, Tip.
-- Itemized reseller statements. Entities: Booking, Commission Statement
-  Line, Reseller, Reseller Statement.
-- Partner activities for resale. Entities: Booking, Partner Operator, Tour
-  or Activity.
-- Passes and memberships. Entities: Booking, Customer, Customer Pass, Pass
-  Type, Tour or Activity.
-- Reseller price lists. Entities: Reseller, Reseller Price, Reseller Price
-  List, Tour or Activity.
-- Tour itineraries. Entities: Itinerary Stop, Tour or Activity.
-- Reseller allotments. Entities: Departure, Reseller, Reseller Allotment.
-- Assigned seats. Entities: Departure, Participant, Seat, Seat Assignment,
-  Seat Map.
-- Incident records. Entities: Departure, Incident.
-- Operating permits. Entities: Operating Permit, Tour or Activity.
-- Pass visit log. Entities: Customer, Customer Pass, Pass Type, Pass Use.
-- Permit use counts. Entities: Departure, Operating Permit, Permit Use,
-  Tour or Activity.
-- Supplier bookings. Entities: Departure, Supplier, Supplier Booking.
+- Commission rates by activity. Entities: Activities, Commission Rates,
+  Resellers.
+- Orders. Entities: Bookings, Customers, Orders, Payments.
+- Guest pickup. Entities: Bookings, Pickup Locations.
+- Quotes. Entities: Bookings, Customers, Quote Lines, Quotes, Ticket
+  Types.
+- Resource requirements. Entities: Activities, Resource Assignments,
+  Resource Requirements, Resources.
+- Tips. Entities: Bookings, Guide Assignments, Guides, Tip Shares, Tips.
+- Packages. Entities: Activities, Bookings, Package Activities, Packages.
+- Itineraries. Entities: Activities, Itinerary Stops.
+- Operating locations. Entities: Locations.
+- Permits. Entities: Activities, Permits.
+- Tour options. Entities: Activities, Tour Options.
+- Waitlist. Entities: Customers, Departures, Waitlist Entries.
+- Resource downtime. Entities: Resource Downtime, Resources.
+- Customer invoices. Entities: Customer Invoices, Customers, Invoice
+  Items, Payments.
+- Reviews. Entities: Bookings, Customers, Reviews.
+- Customer credits. Entities: Customer Credits, Customers, Payments.
+- Ticket scanning. Entities: Booking Tickets, Bookings, Departures,
+  Tickets.
+- Pre-trip safety checks. Entities: Checklist Items, Departures, Guides,
+  Safety Checklists, Safety Checks.
+- Price lists. Entities: Activities, Price List Items, Price Lists, Ticket
+  Types.
+- Supplier services. Entities: Departures, Supplier Bookings, Suppliers.
+- Passes. Entities: Bookings, Customers, Pass Types, Pass Uses, Passes.
+- Scheduled payments. Entities: Bookings, Payments, Scheduled Payments.
+- Equipment rentals. Entities: Customers, Rentals, Resources.
+- Guide pay rates. Entities: Guide Assignments, Guide Pay Rates, Guides.
+- Reseller allotments. Entities: Allotments, Departures, Resellers.
+- Payment disputes. Entities: Payment Disputes, Payments.
+- Pickup routes. Entities: Departures, Pickup Locations, Pickup Routes,
+  Pickup Stops, Resources.
+- Reseller agents. Entities: Bookings, Reseller Agents, Resellers.
+- Security deposits. Entities: Security Deposits.
+- Seat assignment. Entities: Bookings, Departures, Seat Assignments, Seat
+  Maps, Seats.
+- Booking pickups. Entities: Booking Pickups, Bookings, Pickup Locations.
+- Incident people. Entities: Guides, Incident People, Incidents,
+  Participants.
+- Pickup times by activity. Entities: Activities, Pickup Locations, Pickup
+  Times.
+- Safety check results. Entities: Checklist Items, Safety Check Results,
+  Safety Checks.
+- Shared seasons. Entities: Activity Prices, Seasonal Prices, Seasons.
+- Standard supplier services. Entities: Activities, Supplier Bookings,
+  Supplier Services, Suppliers.
 
 **Related domains:**
 
@@ -136,24 +141,69 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Payment Processing
-- Accounting (Customer, Location, Supplier)
-- HR and Payroll (Location)
-- Fleet and Equipment Maintenance (Location, Supplier)
-- Marketing and Customer Relations (Customer)
-- Retail Point of Sale (Customer, Location, Supplier)
+- Accounting (Customers, Locations, Suppliers)
+- Payroll and human resources (Locations)
+- Marketing (Customers)
+- Retail point of sale (Customers, Locations)
+- Fleet and equipment maintenance (Suppliers)
+- Equipment rental
 
-Similar products: Bókun, FareHarbor, Peek Pro, Rezdy, Xola, Checkfront,
-Ventrata.
+Similar products: Bokun, Checkfront, FareHarbor, Peek Pro, Rezdy, Xola.
 
 **Notes (modeling facts the build applies):**
 
-- Each Booking Line names its Departure, so one Booking can hold several
-  activities with one total.
-- Each Tour or Activity and each Departure names its Location, so that
-  several bases are kept apart.
-- Departure records the count of passengers who board and leave (vessel
-  safety rules).
+- Departure records the count of passengers aboard and when it was given to
+  someone ashore (passenger vessel safety law).
+- Booking records the accommodation a guest with a disability asks for
+  (disability access law).
+- Customer records when consent to marketing texts was given and when it was
+  withdrawn (telemarketing law).
+- Signed Waiver keeps the exact text that was signed (electronic signature
+  law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Card payments (Payments, Refunds): Charge and refund cards through a
+  payment processor.
+- Online booking on the website (Activities, Bookings, Departures): Show
+  open departures and prices on the company's website and take bookings
+  there.
+- Booking confirmations and reminders to guests (Bookings, Customers):
+  Send the guest a confirmation and a reminder before the start by email or
+  text message.
+- Online waiver signing (Signed Waivers): Let guests sign the waiver on
+  their own phone or on a tablet at the counter.
+- Online marketplace connection (Bookings, Departures, Resellers): Send
+  open places and prices to marketplaces such as Viator and GetYourGuide and
+  bring their bookings in.
+- Review requests after the tour (Bookings, Customers, Reviews): Ask
+  guests after the tour for a review and send them to public review sites.
+- Accounting export (Payments, Refunds): Send payments, refunds and taxes
+  to the accounting system.
+- Ticket scanning at check-in (Bookings): Scan the code on a guest's
+  ticket with a phone to check the guest in.
+- Abandoned booking follow-up (Bookings, Customers): Send a message to
+  people who started an online booking and did not finish it.
+- Guide calendar sync (Departures, Guide Assignments): Show assigned
+  departures in the guide's own calendar.
+- Marketing list sync (Customers): Add customers who agreed to be
+  contacted to the email marketing system.
+- Demand-based prices (Activity Prices, Departures): Raise or lower the
+  price by itself as a departure fills up.
+- Booking protection sold at checkout (Bookings): Offer guests a partner's
+  protection for their booking while they book online.
+- Photo delivery to guests (Bookings, Customers): Send the guest list to a
+  photo service that delivers or sells the photos after the tour.
+- Self check-in at a kiosk (Bookings, Participants): Let guests check in
+  or buy a spot by themselves at a tablet on site.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -227,18 +277,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Customer invoices, Reseller commission rates, Group and private tour
-   quotes, Guide availability, Hotel pickup and 23 more. Just ask if you
-   want to see the full list." This is information, not a question.
+   Commission rates by activity, Orders, Guest pickup, Quotes, Resource
+   requirements and 31 more. Just ask if you want to see the full list."
+   This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Reseller bookings, Add-ons,
-   Booking questions, Blackout dates, Online marketplace listings, Gift
-   vouchers, Activity options, Participant details), and apply any feature
-   choices already named in the request. Also available features (Seasonal
-   prices, Guide scheduling, Cancellation policies, Vehicles and equipment,
-   Meeting points, Waivers, Individual tickets, Activity packages) are
-   included only when the request or questionnaire chooses them.
+   core features and the common features (Resellers, Promo codes,
+   Participant details, Add-ons, Vehicle and equipment scheduling, Waivers,
+   Cancellation policies, Seasonal prices), and apply any feature choices
+   already named in the request. Also available features (Gift cards, Guide
+   availability, Booking questions, Group inquiries, Blackout dates,
+   Incidents, Guide certifications, Reseller invoices) are included only
+   when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -273,3 +323,21 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `tour-and-activity-booking-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

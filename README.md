@@ -1,8 +1,8 @@
 # Tour and Activity Booking Playbook
 
 Free Tour and Activity Booking playbook skill: give it to Meta Muse, Grok
-Bot or Claude Code and your agent builds it for you: Booking, Booking Line,
-Customer, Departure, and more.
+Bot or Claude Code and your agent builds it for you: Bookings, Customers,
+Activities, Booking Tickets, and more.
 
 Sell, schedule, and run your tours and activities: take bookings, manage
 availability and guides, collect waivers, and get paid, all in one place.
@@ -15,22 +15,22 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Tour and Activity Booking module. The common setup includes
-Bookings, Tour and activity catalog, Departure calendar, Payments and
-refunds, Prices by participant type, Recurring schedules, Taxes and fees,
-Promo codes, Reseller bookings, Add-ons, Booking questions, Blackout dates,
-Online marketplace listings, Gift vouchers, Activity options, Participant
-details.
+Bookings, Tours and activities, Payments and refunds, Departures, Guide
+assignment, Recurring schedules, Taxes and fees, Ticket types and prices,
+Resellers, Promo codes, Participant details, Add-ons, Vehicle and equipment
+scheduling, Waivers, Cancellation policies, Seasonal prices.
 
-Common setup entities: Booking, Booking Line, Customer, Departure,
-Participant Type, Tour or Activity, Location, Payment, Refund, Activity
-Price, Departure Schedule, Tax or Fee, Booking Tax or Fee, Promo Code,
-Reseller, Add-on, Booking Add-on, Booking Answer, Booking Question, Blackout
-Date, Channel Listing, Gift Voucher, Voucher Redemption, Activity Option,
-Participant.
+Common setup entities: Bookings, Customers, Activities, Booking Tickets,
+Departures, Ticket Types, Meeting Points, Payments, Refunds, Guide
+Assignments, Guides, Departure Schedules, Taxes and Fees, Booking Taxes and
+Fees, Activity Prices, Resellers, Promo Codes, Participants, Add-Ons,
+Booking Add-Ons, Resource Assignments, Resources, Signed Waivers, Waiver
+Templates, Cancellation Policies, Cancellation Policy Rules, Seasonal
+Prices.
 
-Also available in the questionnaire: Seasonal prices, Guide scheduling,
-Cancellation policies, Vehicles and equipment, Meeting points, Waivers,
-Individual tickets, Activity packages.
+Also available in the questionnaire: Gift cards, Guide availability, Booking
+questions, Group inquiries, Blackout dates, Incidents, Guide certifications,
+Reseller invoices.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
