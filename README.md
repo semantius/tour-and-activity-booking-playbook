@@ -38,22 +38,14 @@ like this already exists, it extends it instead of rebuilding.
 
 ## Install
 
-Instruct your agent to install the playbook skill. Give this to your
-always-on agent (like Meta Muse or Grok Bot), or to one of the
-[20+ coding agents](https://www.skills.sh/agent) that support skills
-(like Claude Code):
+Instruct your agent to install the playbook skill and build the module.
+Give this to your always-on agent (like Meta Muse or Grok Bot), or to
+one of the [20+ coding agents](https://www.skills.sh/agent) that support
+skills (like Claude Code):
 
 ```
-Install the playbook skill from
-github.com/semantius/tour-and-activity-booking-playbook
-```
-
-## Then instruct your agent
-
-After installation, instruct your agent to build the module:
-
-```
-Build my Tour and Activity Booking module with Semantius.
+Install the playbook skill from github.com/semantius/tour-and-activity-booking-playbook with npx skills, then
+build my Tour and Activity Booking module with Semantius.
 ```
 
 Your agent checks what already exists on your Semantius instance. We

@@ -1,17 +1,16 @@
 ---
 name: tour-and-activity-booking-playbook
 description: >-
-  Build a free Tour and Activity Booking module on Semantius. Use for requests
-  to build a Tour and Activity Booking, tour booking, activity booking or tour
-  operator system, in any wording. Typical entities: Bookings, Customers,
-  Activities, Booking Tickets, Departures, Ticket Types, Meeting Points,
-  Payments, Refunds, Guide Assignments, Guides, Departure Schedules, Taxes and
-  Fees, Booking Taxes and Fees, Activity Prices, Resellers, Promo Codes,
-  Participants, Add-Ons, Booking Add-Ons, Resource Assignments, Resources,
-  Signed Waivers, Waiver Templates, Cancellation Policies, Cancellation Policy
-  Rules, Seasonal Prices. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  Build a free Tour and Activity Booking module on Semantius. Also use for
+  requests to build tour booking, activity booking or tour operator systems,
+  in any wording. Typical entities: Bookings, Customers, Activities, Booking
+  Tickets, Departures, Ticket Types, Meeting Points, Payments, Refunds, Guide
+  Assignments, Guides, Departure Schedules, Taxes and Fees, Booking Taxes and
+  Fees, Activity Prices, Resellers, Promo Codes, Participants, Add-Ons,
+  Booking Add-Ons, Resource Assignments, Resources, Signed Waivers, Waiver
+  Templates, Cancellation Policies, Cancellation Policy Rules, Seasonal
+  Prices. Agent-first system of record: entities, relationships, roles,
+  permissions, rules and business logic, from a data model driven by metadata.
 ---
 
 # Tour and Activity Booking Playbook
@@ -31,51 +30,81 @@ against the user's instance.
 
 **Core:**
 
-- Bookings. Entities: Bookings, Customers, Activities, Booking Tickets,
-  Departures, Ticket Types. Enums: Booking Source, Cancellation Reason.
-- Tours and activities. Entities: Activities, Meeting Points. Enums:
-  Activity Category, Difficulty Level.
-- Payments and refunds. Entities: Payments, Refunds, Bookings. Enums:
-  Payment Method.
-- Departures. Entities: Departures, Activities. Enums: Departure
-  Cancellation Reason.
-- Guide assignment. Entities: Guide Assignments, Guides, Departures. Enums:
-  Guide Role, Language.
-- Recurring schedules. Entities: Departure Schedules, Activities,
-  Departures.
-- Taxes and fees. Entities: Taxes and Fees, Activities, Booking Taxes and
-  Fees, Bookings.
-- Ticket types and prices. Entities: Activity Prices, Ticket Types,
+- Bookings. Reserve places for a customer on a departure, and change or
+  cancel them later. Entities: Bookings, Customers, Activities, Booking
+  Tickets, Departures, Ticket Types. Enums: Booking Source, Cancellation
+  Reason.
+- Tours and activities. Describe each tour or activity on offer: what it is,
+  how long it takes, how many guests it takes and the place where it meets.
+  Entities: Activities, Meeting Points. Enums: Activity Category, Difficulty
+  Level.
+- Payments and refunds. Record deposits, payments and refunds for each
+  booking and see what is still owed. Entities: Payments, Refunds, Bookings.
+  Enums: Payment Method.
+- Departures. Put an activity on a date and time with a number of places,
+  and see how many are left. Entities: Departures, Activities. Enums:
+  Departure Cancellation Reason.
+- Guide assignment. Assign guides to departures and see who leads what.
+  Entities: Guide Assignments, Guides, Departures. Enums: Guide Role,
+  Language.
+- Recurring schedules. Set once on which days and times an activity runs in
+  a season, so its departures do not have to be entered one by one. Entities:
+  Departure Schedules, Activities, Departures.
+- Taxes and fees. Add the right taxes and mandatory fees to each booking.
+  Entities: Taxes and Fees, Activities, Booking Taxes and Fees, Bookings.
+- Ticket types and prices. Set what an adult, a child or another kind of
+  guest pays for each tour. Entities: Activity Prices, Ticket Types,
   Activities, Booking Tickets.
 
 **Common:**
 
-- Resellers. Entities: Resellers, Bookings. Enums: Reseller Type.
-- Promo codes. Entities: Promo Codes, Bookings.
-- Participant details. Entities: Participants, Bookings.
-- Add-ons. Entities: Add-Ons, Booking Add-Ons, Activities, Bookings.
-- Vehicle and equipment scheduling. Entities: Resource Assignments,
-  Resources, Departures. Enums: Resource Type.
-- Waivers. Entities: Signed Waivers, Waiver Templates, Activities, Bookings,
-  Participants.
-- Cancellation policies. Entities: Cancellation Policies, Activities,
-  Bookings, Cancellation Policy Rules.
-- Seasonal prices. Entities: Activity Prices, Seasonal Prices, Ticket Types.
+- Resellers. Keep the hotels, agencies and online sellers that sell the
+  activities, with their commission, and see which bookings came from each.
+  Entities: Resellers, Bookings. Enums: Reseller Type.
+- Promo codes. Give a discount to customers who enter a code, within its
+  dates and number of uses. Entities: Promo Codes, Bookings.
+- Participant details. Record the name, age and needs of every person in a
+  booking, not only of the person who booked. Entities: Participants,
+  Bookings.
+- Add-ons. Sell extras with a booking, such as lunch, photos or gear.
+  Entities: Add-Ons, Booking Add-Ons, Activities, Bookings.
+- Vehicle and equipment scheduling. Assign boats, vans and gear to
+  departures so that nothing is used twice at the same time. Entities:
+  Resource Assignments, Resources, Departures. Enums: Resource Type.
+- Waivers. Have each participant sign the waiver for the activity and check
+  before departure who has not signed. Entities: Signed Waivers, Waiver
+  Templates, Activities, Bookings, Participants.
+- Cancellation policies. Set up once how much a customer gets back when
+  canceling early or late, and use it for many activities. Entities:
+  Cancellation Policies, Activities, Bookings, Cancellation Policy Rules.
+- Seasonal prices. Charge other prices in high season, on weekends or on
+  holidays, set up ahead of time. Entities: Activity Prices, Seasonal Prices,
+  Ticket Types.
 
 **Also available:**
 
-- Gift cards. Entities: Gift Cards, Payments, Bookings, Customers.
-- Guide availability. Entities: Guide Availability, Guides.
-- Booking questions. Entities: Booking Answers, Booking Questions,
-  Activities, Bookings, Participants.
-- Group inquiries. Entities: Inquiries, Customers.
-- Blackout dates. Entities: Blackout Dates.
-- Incidents. Entities: Incidents, Departures, Participants. Enums: Incident
-  Type.
-- Guide certifications. Entities: Guide Certifications, Guides. Enums:
-  Certification Type.
-- Reseller invoices. Entities: Reseller Invoices, Bookings, Reseller Invoice
-  Lines, Resellers.
+- Gift cards. Sell gift certificates, keep their balance and take them as
+  payment for bookings. Entities: Gift Cards, Payments, Bookings, Customers.
+- Guide availability. Record when each guide can or cannot work before
+  departures are staffed. Entities: Guide Availability, Guides.
+- Booking questions. Ask guests the questions an activity needs, such as
+  height, weight or shoe size, and keep the answers. Entities: Booking
+  Answers, Booking Questions, Activities, Bookings, Participants.
+- Group inquiries. Record requests for private and group outings and follow
+  them until they are won or lost. Entities: Inquiries, Customers.
+- Blackout dates. Close an activity or the whole operation for a period,
+  such as a holiday or a storm, so nothing can be booked. Entities: Blackout
+  Dates.
+- Incidents. Record injuries, accidents and near misses on a departure, who
+  was involved and what was done. Entities: Incidents, Departures,
+  Participants. Enums: Incident Type.
+- Guide certifications. Keep each guide's first aid, captain's license and
+  other certificates with their expiration dates. Entities: Guide
+  Certifications, Guides. Enums: Certification Type.
+- Reseller invoices. Settle with each reseller for the bookings of a period:
+  bill what they collected or pay the commission they earned, and track what
+  is settled. Entities: Reseller Invoices, Bookings, Reseller Invoice Lines,
+  Resellers.
 
 **On request:**
 
@@ -292,15 +321,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
